@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Registro Estudiante</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; padding: 20px; }
+    .card { max-width: 480px; margin: auto; border: 1px solid #ddd; padding: 20px; border-radius: 8px; }
+    label { display:block; margin-top:10px; }
+    input { width:100%; padding:8px; margin-top:4px; box-sizing: border-box; }
+    .btn { margin-top:12px; padding:10px 16px; border:none; background:#007bff; color:white; border-radius:6px; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Formulario Estudiante</h2>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn" type="submit" disabled>Enviar (deshabilitado)</button>
+    </form>
+    <p style="font-size:0.9em;color:#666">El botón de envío está deshabilitado a propósito: los datos no se registrarán en la base de datos según el requerimiento.</p>
+  </div>
+</body>
+</html>
